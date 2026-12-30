@@ -5,22 +5,29 @@ Editing a checkout has no effect on installed copies.
 
 ## Install
 
-Requires Node.js 22+ and Git. From any directory, with npm:
+Requires Node.js 22+ and Git. One command with GitHub CLI from any directory:
 
 ```sh
-npx -y https://codeload.github.com/iDemetr/ade-hub/tar.gz/main install ai-native-project
+gh api repos/iDemetr/ade-hub/contents/tools/ade.mjs -H "Accept: application/vnd.github.raw+json" | node --input-type=module - install ai-native-project
 ```
 
-From a clone, use the same commands via the local CLI:
+For a standalone command, run once from the clone and repeat to upgrade the CLI:
 
 ```sh
-node tools/ade.mjs list
-node tools/ade.mjs install role:creator role:doc-gardener
-node tools/ade.mjs install verification --project .
-node tools/ade.mjs install plugin:vitals
-node tools/ade.mjs status
-node tools/ade.mjs update ai-native-project
-node tools/ade.mjs update
+npm pack --ignore-scripts
+npm install -g --ignore-scripts ./ade-hub-1.0.0.tgz
+```
+
+Use `ade` from anywhere or `node tools/ade.mjs` from the clone:
+
+```sh
+ade list
+ade install role:creator role:doc-gardener
+ade install verification --project .
+ade install plugin:vitals
+ade status
+ade update ai-native-project
+ade update
 ```
 
 | Selector | Default destination | With `--project DIR` |
@@ -32,7 +39,7 @@ node tools/ade.mjs update
 The gardener role also installs its required skill. Restart the affected runtime to refresh discovery.
 Use the same project argument for status and updates. Only managed items in that scope are updated.
 To reproduce or roll back a snapshot, pass `--ref <full-hub-commit>` to install or update.
-Pin the tarball URL to the same SHA to pin the CLI itself.
+To pin the CLI too, pack it from a checkout at that SHA.
 
 The CLI fetches committed Git objects from GitHub, even when run from a clone.
 Receipts and Git caches live in `~/.ade/`. Status compares local contents with receipts offline.
