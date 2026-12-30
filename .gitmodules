@@ -1,0 +1,12 @@
+[submodule "plugins/vitals"]
+	path = plugins/vitals
+	url = https://github.com/iDemetr/opencode-vitals.git
+	fetchRecurseSubmodules = false
+[submodule "plugins/session-recall"]
+	path = plugins/session-recall
+	url = https://github.com/iDemetr/opencode-session-recall.git
+	fetchRecurseSubmodules = false
+[submodule "plugins/session-trim"]
+	path = plugins/session-trim
+	url = https://github.com/iDemetr/opencode-session-trim.git
+	fetchRecurseSubmodules = false

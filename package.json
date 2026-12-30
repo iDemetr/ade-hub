@@ -1,0 +1,10 @@
+{
+  "name": "ade-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Install independent skills, Codex roles and OpenCode plugins from pinned Git snapshots",
+  "bin": { "ade": "tools/ade.mjs" },
+  "files": ["tools/ade.mjs"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tools/ade.test.mjs" }
+}

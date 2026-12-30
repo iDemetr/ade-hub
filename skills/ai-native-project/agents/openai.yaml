@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI-native Project"
+  short_description: "Prepare a project for agent-led development"
+  default_prompt: "Use $ai-native-project to prepare this repository for agent development and verify the resulting workflow."

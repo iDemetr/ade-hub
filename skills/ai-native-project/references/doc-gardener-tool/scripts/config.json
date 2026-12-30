@@ -1,0 +1,7 @@
+{
+  "required": ["AGENTS.md", ".agents/skills/doc-gardener-tool/SKILL.md"],
+  "trees": [".agents/skills", ".agents/memory", ".agents/state"],
+  "exclude": ["archive", "reports", ".git", "__pycache__"],
+  "memory_width": 100,
+  "prefixes": {"decision": ["D", "DS"], "trap": ["P", "PS"]}
+}

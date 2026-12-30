@@ -1,0 +1,33 @@
+---
+name: doc-gardener-tool
+description: >-
+  Apply this project's documentation checks and limits alongside the global doc-gardener.
+  Use before and after editing project knowledge.
+---
+
+# Project documentation checks
+
+When doc-gardener is installed, load it once. Apply these local settings from the repository root.
+
+~~~sh
+python -B .agents/skills/doc-gardener-tool/scripts/check_docs.py --report
+~~~
+
+| File | Owns |
+| --- | --- |
+| [Checker](scripts/check_docs.py) | Checks and exit codes. Omit `--report` for failures only |
+| [Scope](scripts/config.json) | Required files, optional trees, exclusions, memory width and ID prefixes |
+| [Budgets](scripts/budgets.json) | Line limits by genre and journal event length |
+| [Exceptions](scripts/doc_budget_baseline.json) | Approved line overruns only |
+
+Exit 0 passes, 1 flags content, 2 flags stale or exceeded exceptions, 3 flags setup or input errors.
+Report mode runs the same checks.
+Resolve higher codes first.
+
+Each approved exception needs a relative `path`, integer `lines` and specific `reason`.
+For a memory entry add its `id`.
+Lower the ceiling after improvement. Remove resolved exceptions.
+The checker never writes exceptions.
+
+Manually verify meaning, anchors and complex Markdown.
+Use simple top-level front matter fields for automated checks.

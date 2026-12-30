@@ -1,0 +1,15 @@
+{
+  "ignore": [],
+  "genres": {
+    "map": {"limit": 120},
+    "skill": {"limit": 150},
+    "reference": {"limit": 200},
+    "guideline": {"limit": 150},
+    "manual": {"limit": 150},
+    "card": {"limit": 150},
+    "board": {"limit": 130},
+    "trap": {"limit": 25, "per": "entry"},
+    "decision": {"limit": 15, "per": "entry"},
+    "journal": {"limit": 500, "logline": 250}
+  }
+}

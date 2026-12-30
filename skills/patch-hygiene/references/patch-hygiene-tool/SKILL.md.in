@@ -1,0 +1,19 @@
+---
+name: patch-hygiene-tool
+description: >-
+  Apply this project's patch review settings when checking staged changes or a
+  proposed range. Use alongside patch-hygiene.
+---
+
+# Project patch checks
+
+Use the global patch-hygiene skill for review principles and its checker.
+Resolve the global script path from the installed skill. From the repository root,
+run it with the local [config](config.json) and `--staged` or `--base` and `--tip`.
+Review warnings in context and document justified exceptions. Follow project safety
+rules before running commands.
+
+A two-ref range excludes working changes. Staged checks exclude unstaged changes.
+Git diff excludes untracked files. Review untracked files, deletions, binary or
+mode-only changes, and renames separately. Confirm the text files analyzed.
+Zero analyzed files do not establish a clean patch.
