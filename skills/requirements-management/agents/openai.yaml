@@ -1,0 +1,4 @@
+interface:
+  display_name: "Requirements Management"
+  short_description: "Capture and trace requirements and decisions"
+  default_prompt: "Use $requirements-management to record the agreed outcomes of this discussion."

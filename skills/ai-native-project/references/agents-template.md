@@ -41,9 +41,18 @@ Move project names, paths, branches and terms into the local block.
 ## Rules
 [User outcome. Local hazards and stop conditions. Who integrates.]
 [Tracker policy and claims route if used. Code entry points. Safe checks and required evidence.]
+[Route product scope, binding requirements and accepted decisions to their homes.]
 [Installed local skills and when to load them, if useful.]
 [Never load or reference a developer checkout in place of an installed skill.]
+[Before work, read applicable constraints. During work, flag conflicts.]
+[After work, link criteria to evidence and record unverified work.]
 
 ## Entities and terms
 [Project vocabulary and local meanings.]
 ~~~
+
+Keep detailed requirements and decisions in their owners.
+Route discussion outcomes to an installed `requirements-management` skill when available.
+Otherwise separate confirmed decisions and binding requirements from proposals and suggestions.
+Record criteria and actionable links in the existing homes.
+Use [layers](layers.md) to choose the owner.

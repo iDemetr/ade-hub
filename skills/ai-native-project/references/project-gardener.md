@@ -37,7 +37,7 @@ Outside `.agents/skills/<name>/`, adapt the root lookup before use.
 Exclude private and vendored trees by directory name or project-relative path.
 Required files are always checked. List only approved files.
 The starter expects top-level metadata except in AGENTS.md.
-Use H1 or H2 memory IDs such as D1 and P1.
+Use H1 or H2 headings for decision and trap IDs such as D1 and P1.
 Add a journal only if the project uses one.
 For a native checker, omit unused starter files and replace the sample command and checks.
 Name the local skill in AGENTS.md only when installed and relevant.
@@ -48,3 +48,40 @@ Run the documented command on the installed skill.
 In isolation check one valid document and one deliberate error.
 Verify the error is reported with its path and a failing exit code.
 Run setup planning again. Preserve existing settings and approved exceptions.
+
+## Optional requirements checks
+
+When the project already uses Markdown requirements, enable optional checks in the
+checker scope only if they save recurring review work. Add the bundled
+`requirements_check.py` beside `check_docs.py` when adopting this option.
+The default scope has no requirements checks.
+
+Merge this property into the existing `config.json` object.
+
+~~~json
+{
+  "requirements": {
+    "paths": ["docs/requirements.md"],
+    "entrypoints": ["README.md"]
+  }
+}
+~~~
+
+Use headings such as `## HIST-004 — Preserve history` and `Status: Accepted`.
+Statuses are Draft, Proposed, Accepted, Deferred, Rejected and Superseded.
+An accepted entry must use `### Acceptance criteria` followed by bullet points.
+An optional `Evidence: [test](../tests/history.md)` links to supporting evidence.
+Use `Superseded by: HIST-005` or `Depends on: HIST-005` for ID references.
+The checker flags duplicate IDs, invalid status, missing acceptance criteria for
+accepted entries, and missing or invalid successor and dependency IDs as errors.
+Missing evidence, superseded dependencies, broken local links and files with no
+recognized headings are advisory.
+It ignores fenced examples and inline code links. Evidence locators and link
+anchors still require human review. An evidence link does not prove a test passed.
+
+If entrypoints are supplied, reachability follows local Markdown links in the
+listed requirements files and entrypoints only. Add intermediate documents to
+`entrypoints` when needed. Missing links and unreachable files are advisory.
+Errors use exit 1 when enabled. Advice does not change the exit code.
+The default checker behavior remains unchanged. This option does not enforce a new
+requirements format on other documents.

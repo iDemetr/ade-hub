@@ -1,17 +1,24 @@
 ---
 name: ai-native-project
 description: >-
-  Initialize or audit agent development in a repository.
-  Use for AGENTS.md, knowledge ownership, specialist roles and onboarding.
+  Initialize or audit repository agent instructions and knowledge ownership.
+  Use for project knowledge structure, requirements routing, onboarding and specialist roles.
 ---
 
 # AI-native Project
 
 Start with [bootstrap](references/bootstrap.md) for a new setup.
 For an audit, trace the existing setup and report findings without editing.
-Open only the reference that answers the current question. Use only skills installed in the target
-project or harness.
+Open only the reference that answers the current question.
+Use only skills installed in the target project or harness.
 Use doc-gardener for documentation shape and editing when available.
+
+Keep the smallest useful knowledge structure.
+Preserve existing paths, identifiers and conventions unless a change is authorized.
+For “Зафиксируй итоги обсуждения”, use installed `requirements-management` when available.
+Otherwise classify supplied outcomes as binding requirements, accepted decisions or open proposals.
+Record confirmed requirements with criteria and decisions in their existing homes.
+Link actionable work and evidence to the relevant IDs. See [layers](references/layers.md).
 
 ## Routes
 
@@ -29,8 +36,8 @@ Use doc-gardener for documentation shape and editing when available.
 | How do I map one domain for lookup? | [Domain knowledge](references/domain-skill.md) |
 | Where do operational rules belong? | [Manual template](references/manual-template.md) |
 | Does the project need a documentation checker? | [Project gardener](references/project-gardener.md) |
-| How do I record a choice? | [ADR template](references/adr-template.md) |
+| How do I record an accepted choice? | [ADR template](references/adr-template.md) |
 | How do I record a failure? | [Pitfall template](references/pitfall-template.md) |
-| How do I test skill routing and readiness? | [Acceptance](references/acceptance.md) |
-| Why did Hermes choose this structure? | [Decision records](references/adr/index.md) |
+| How do I test routing and readiness? | [Acceptance](references/acceptance.md) |
+| Why was this structure chosen? | [Decision records](references/adr/index.md) |
 | What sets the display and prompt? | [UI metadata](agents/openai.yaml) |

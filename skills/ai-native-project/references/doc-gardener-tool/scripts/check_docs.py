@@ -193,6 +193,16 @@ def main(report=False):
         elif not (genre == "reference" and fields.get("status") == "generated"):
             budget(name, genre, len(lines))
 
+    if "requirements" in cfg:
+        require(local((HERE / "requirements_check.py").relative_to(root)).is_file(), "Missing requirements checker")
+        from requirements_check import check_requirements
+        errors, warnings = check_requirements(cfg["requirements"], root, local)
+        if report:
+            print("Requirements checks include configured paths and entrypoints")
+        for error in errors:
+            fail(error)
+        for warning in warnings:
+            print(f"Advisory: {warning}", file=sys.stderr)
     for key in baseline:
         fail(f"Stale waiver {key}", 2)
     if report:

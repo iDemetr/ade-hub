@@ -20,8 +20,12 @@ status: live
    Repeat the check after each correction.
 4. Trace a small change from assignment to handoff. Run the selected safe checks.
    Try a near miss that stops before side effects.
-5. Check role and skill discovery in the target runtime.
+5. Trace a discussion outcome to its owner. Check stable IDs, criteria and evidence links.
+   Evidence alone cannot approve a proposal. A superseded decision links to its successor.
+6. Check role and skill discovery in the target runtime.
    Resolve selected skills and their links there, without using a developer checkout.
    Repeat setup planning. Unchanged inputs should require no edits.
 
 Report results, skipped checks and blockers separately.
+If delegation is unavailable, return the reader questions to the coordinator and mark that test
+pending.

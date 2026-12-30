@@ -8,18 +8,18 @@ status: live
 
 # Select capabilities
 
-Resolve roles and skills installed in the target project or harness before using them. Do not use a
-developer checkout.
+Resolve roles and skills installed in the target project or harness before using them.
+Do not use a developer checkout.
 Keep the repository's rules and chosen tracker authoritative.
+Reuse an existing capability before adding a project skill.
 
-Examples when installed and relevant. Reuse an existing capability before adding a project skill.
-
-| Task | Capability |
+| Task | Capability when installed |
 | --- | --- |
 | Design or debug agent routing and runtime setup | `creator` (Codex role) |
 | Author or validate a skill | `skill-creator` |
 | Coordinate independent work | `orchestrator` |
 | Claim, resume or close tracked work | `work-tracking` |
+| Capture discussion outcomes and trace requirements | `requirements-management` |
 | Plan checks and assess evidence | `verification` |
 | Review a patch | `patch-hygiene` |
 | Resolve selected Git conflicts | `resolve-merge-conflicts` |
@@ -31,6 +31,5 @@ Examples when installed and relevant. Reuse an existing capability before adding
 
 For regression mutation probes, use `verification` and select the applicable provider in its
 mutation-probe reference after checking isolation.
-
 Select the runtime profile separately from the tracker provider.
 Use local procedures where they own the rule. Report missing capabilities.
